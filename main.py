@@ -37,7 +37,7 @@ def info(request: Request) -> HTMLResponse:
 
 @app.get("/new", response_class=HTMLResponse)
 def new_cat(request: Request):
-    return templates.TemplateResponse("new_cat.html", {"request": request})
+    return templates.TemplateResponse(request=request, name="new_cat.html")
 
 @app.post("/new")
 def create_cat(

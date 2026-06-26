@@ -1,22 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Кіт</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #f9f9f7;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 680px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e8e6e0;
+            padding: 2.5rem 2rem;
+        }
+
+
+        h1 {
+            font-size: 22px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 1.75rem;
+        }
+
+        .cat-photo {
+            width: 100%;
+            max-width: 300px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #e8e6e0;
+            display: block;
+            margin-bottom: 1.75rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #993556;
+            text-decoration: none;
+            border-top: 1px solid #e8e6e0;
+            padding-top: 1.25rem;
+            width: 100%;
+        }
+
+        .back-link:hover {
+            color: #1a1a1a;
+        }
+
+        .back-link::before {
+            content: '←';
+        }
+    </style>
 </head>
+
 <body>
-    <p>Котика {{ cat_id }} звуть {{ cat.name }}. 
-    Йому {{ cat.age }} 
-    {% if cat.age <= 4 %}
-        роки.
-    {% else %}
-        років.
-    {% endif %}    
-    </p>
-    <img src="{{ cat.photo }}" width="300px"/>
-    <p>
-    <a href="{{ url_for('home') }}"> На головну </a>
-    </p>
+    <div class="page">
+        <div class="accent-bar"></div>
+        <h1>{{ cat.name }}</h1>
+        <p class="meta">
+            Котик №{{ cat_id }} · {{ cat.age }}
+            {% if cat.age <= 4 %}роки{% else %}років{% endif %}
+        </p>
+
+        <img src="{{ cat.photo }}" alt="Фото {{ cat.name }}" class="cat-photo"/>
+
+        <a href="{{ url_for('home') }}" class="back-link"> На головну</a>
+    </div>
 </body>
+
 </html>

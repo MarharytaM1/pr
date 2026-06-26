@@ -1,26 +1,149 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Котікі</title>
+    <title>Коти</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #f9f9f7;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 680px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e8e6e0;
+            padding: 2.5rem 2rem;
+        }
+
+        .intro {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e8e6e0;
+        }
+
+
+        h1 {
+            font-size: 22px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .cat-list {
+            list-style: none;
+            margin: 0 0 1.75rem;
+            padding: 0;
+            border: 1px solid #e8e6e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cat-list li {
+            border-bottom: 1px solid #e8e6e0;
+        }
+
+        .cat-list li:last-child {
+            border-bottom: none;
+        }
+
+        .cat-list a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 15px;
+            color: #72243E;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .cat-list a:hover {
+            background: #FBEAF0;
+        }
+
+        .cat-list a::before {
+            content: '›';
+            font-size: 18px;
+            color: #D4537E;
+            line-height: 1;
+        }
+
+        .empty-state {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 1.75rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-top: 1px solid #e8e6e0;
+            padding-top: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #993556;
+            text-decoration: none;
+        }
+
+        .action-link:hover {
+            color: #1a1a1a;
+        }
+
+        .action-link::before {
+            content: '→';
+        }
+    </style>
 </head>
 
 <body>
-    На цій сторінці будуть коти.
-    {% if cats_count == 0 %} Але зараз  їх немає
-    {% else %} Зараз їх {{ cats_count }} штук
-    {% endif %}
+    <div class="page">
+        <p class="intro">На цій сторінці будуть коти.</p>
 
-    <ul>
-    {% for cat in cats %}
-        <li><a href="{{ url_for('cat', id=cat.id) }}">{{cat.name}}</a></li>
-    {% endfor %}
-    </ul> 
-    
-    <p>Ви можете додаи свого кота <a href="{{ url_for('new_cat') }}">тут</a></p>
-    <a href="{{ url_for('info') }}">Дізнатись більше</a>
+        <div class="accent-bar"></div>
+        <h1>Список котів</h1>
+
+        {% if cats_count == 0 %}
+        <p class="empty-state">Зараз котів немає — але ви можете додати першого!</p>
+        {% else %}
+        <p class="empty-state">Зараз їх {{ cats_count }} штук.</p>
+        <ul class="cat-list">
+            {% for cat in cats %}
+            <li><a href="{{ url_for('cat', id=cat.id) }}">{{ cat.name }}</a></li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <div class="actions">
+            <a href="{{ url_for('new_cat') }}" class="action-link">Додати свого кота</a>
+            <a href="{{ url_for('info') }}" class="action-link">Дізнатись більше</a>
+        </div>
+    </div>
 </body>
 
 </html>

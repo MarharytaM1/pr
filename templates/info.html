@@ -1,43 +1,225 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Extra info</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #f9f9f7;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 680px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e8e6e0;
+            padding: 2.5rem 2rem;
+        }
+
+        .intro {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e8e6e0;
+        }
+
+        .intro strong {
+            color: #1a1a1a;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+
+        h1 {
+            font-size: 22px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .body-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            margin-bottom: 1.1rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tl-item {
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+        }
+
+        .tl-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .tl-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 48px;
+        }
+
+        .tl-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #72243E;
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .tl-year {
+            font-size: 12px;
+            font-weight: 500;
+            color: #72243E;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        .tl-line {
+            flex: 1;
+            width: 1px;
+            background: #ddd;
+            margin-top: 4px;
+        }
+
+        .tl-item:last-child .tl-line {
+            display: none;
+        }
+
+        .tl-content p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* Highlight block */
+        .highlight-card {
+            background: #eef4fd;
+            border-left: 3px solid #3b7dd8;
+            padding: 0.85rem 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #1d4d8a;
+            line-height: 1.6;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2rem;
+            font-size: 14px;
+            color: #72243E;
+            text-decoration: none;
+            border-top: 1px solid #e8e6e0;
+            padding-top: 1.25rem;
+            width: 100%;
+        }
+
+        .back-link:hover {
+            color: #1a1a1a;
+        }
+
+        .back-link::before {
+            content: '←';
+        }
+    </style>
 </head>
 
 <body>
-    <p>Вважається, що всі сучасні види котів походять від одного предка – близькосхідної дикої кішки <strong>Felis Sylvestris</strong>.
-        Дослідники в основному заснували цю теорію на подібних структурах скелета.</p>
-    <h1 style="color:#9F2B68; font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif">Коли вперше одомашнили кішок?</h1>
-    <p>Коли справа доходить до історії кішок, досить важко точно визначити, коли вони були вперше одомашнені. Це значною
-        мірою пов'язано з раніше згаданим фактом їх надзвичайно схожих скелетів.
+    <div class="page">
+        <p class="intro">
+            Вважається, що всі сучасні види котів походять від одного предка — близькосхідної дикої кішки
+            <strong>Felis sylvestris</strong>. Дослідники базують цю теорію на схожості скелетних структур.
+        </p>
 
-    <p>Лише в 1983 році ми отримали перші натяки на одомашнення котів, коли на Кіпрі під час археологічних розкопок
-        знайшли котячу щелепу, і вчені визначили, що одомашнення відбулося 8000 років тому. Дослідники вважали, що ця
-        кішка, мабуть, була свійською, тому що єдиний шлях, яким вона могла потрапити на острів, був через корабель з
-        людьми, і було майже неймовірно, що люди привезли з собою котів, які були абсолютно дикими.
-    </p>
-    <p>
-        Подальші дослідження 2004 року ще більше відсунули в минуле час одомашнення котів, оскільки, згідно зі
-        Смітсонівським інститутом, був знайдений кіт, якого навмисно похованим разом з людиною, якій, як вважають, було
-        9500 років.
-    </p>
-    <p>
-        Відтоді у 2017 році в Левенському університеті було проведено ще одне дослідження. Це дослідження проаналізувало
-        ДНК 200 кішок, знайдених в археологічних місцях на Близькому Сході, в Африці та Європі. Вік цих знахідок
-        варіювався від 100 до 9000 років тому, а деякі припускають, що вік досягає 12 000 років.
-    </p>
-    <p>
-        Як стверджує Смітсонівський інститут, деякі дослідники також вважають, що початковий процес одомашнення почався
-        з найперших сільськогосподарських поселень близько 12 000 років тому на Близькому Сході. Історики припускають,
-        що коли люди почали вирощувати зернові культури та використовувати зернові склади, це привернуло мишей і щурів,
-        а з великою кількістю здобичі з’явилися і дикі коти. Цілком ймовірно, що люди визнали великі переваги боротьби
-        зі шкідниками, тому вони дозволили цим котам залишитися, що згодом призвело до того, що коти жили в їхніх
-        будинках і стали їхніми супутниками.
-    </p>
-    <a href="{{ url_for('home') }}"> Повернутись на головну </a>
+        <div class="accent-bar"></div>
+        <h1>Коли вперше одомашнили кішок?</h1>
+
+        <p class="body-text">
+            Визначити точний момент одомашнення кішок досить складно — значною мірою через те, що їхні скелети
+            практично ідентичні скелетам диких родичів.
+        </p>
+
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="tl-left">
+                    <div class="tl-dot"></div>
+                    <div class="tl-year">1983</div>
+                </div>
+                <div class="tl-content">
+                    <p>На Кіпрі знайшли котячу щелепу — перший натяк на одомашнення. Вчені датували знахідку
+                        8&nbsp;000 роками і вирішили, що кішка була свійською: дістатися острова самостійно
+                        вона б не змогла.</p>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-left">
+                    <div class="tl-dot"></div>
+                    <div class="tl-year">2004</div>
+                </div>
+                <div class="tl-content">
+                    <p>Смітсонівський інститут повідомив про знахідку кота, навмисно похованого разом з людиною.
+                        Вік поховання — близько 9&nbsp;500 років.</p>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-left">
+                    <div class="tl-dot"></div>
+                    <div class="tl-year">2017</div>
+                    <div class="tl-line"></div>
+                </div>
+                <div class="tl-content">
+                    <p>Левенський університет проаналізував ДНК 200 кішок із розкопок на Близькому Сході,
+                        в Африці та Європі. Вік знахідок — від 100 до 9&nbsp;000 років, деякі сягають
+                        12&nbsp;000 років.</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="body-text">
+            Більшість дослідників вважають, що одомашнення почалося близько 12&nbsp;000 років тому — разом
+            із першими землеробськими поселеннями на Близькому Сході. Зернові склади приваблювали мишей,
+            а миші — диких котів. Люди, оцінивши їхню корисність, дозволили котам залишитись.
+        </p>
+
+        <a href="{{ url_for('home') }}" class="back-link"> Повернутись на головну</a>
+    </div>
 </body>
 
 </html>

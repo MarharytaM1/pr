@@ -1,18 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add your cat here</title>
+    <title>Додати кота</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #f9f9f7;
+            padding: 2rem 1rem;
+        }
+
+        .page {
+            max-width: 680px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e8e6e0;
+            padding: 2.5rem 2rem;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 1.75rem;
+            line-height: 1.3;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #993556;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input {
+            font-family: inherit;
+            font-size: 15px;
+            color: #1a1a1a;
+            background: #fff;
+            border: 1px solid #e8e6e0;
+            border-radius: 8px;
+            padding: 0.6rem 0.85rem;
+            width: 100%;
+            transition: border-color 0.15s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #D4537E;
+        }
+
+        .submit-btn {
+            margin-top: 0.5rem;
+            background: #993556;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.7rem 1.5rem;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .submit-btn:hover {
+            background: #72243E;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2rem;
+            font-size: 14px;
+            color: #993556;
+            text-decoration: none;
+            border-top: 1px solid #e8e6e0;
+            padding-top: 1.25rem;
+            width: 100%;
+        }
+
+        .back-link:hover {
+            color: #1a1a1a;
+        }
+
+        .back-link::before {
+            content: '←';
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Додати кота</h1>
-    <form method="POST" action="/new">
-        <label>Ім'я: <input type="text" name="name" required></label><br>
-        <label>Фото (URL): <input type="url" name="photo" required></label><br>
-        <label>Вік: <input type="number" name="age" min="0" required></label><br>
-        <button type="submit">Додати</button>
-    </form>
-    <a href="/">На головну</a>
+    <div class="page">
+        <div class="accent-bar"></div>
+        <h1>Додати кота</h1>
+
+        <form method="POST" action="/new">
+            <div class="field">
+                <label for="name">Ім'я</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="field">
+                <label for="photo">Фото (URL)</label>
+                <input type="url" id="photo" name="photo" required>
+            </div>
+            <div class="field">
+                <label for="age">Вік</label>
+                <input type="number" id="age" name="age" min="0" required>
+            </div>
+            <button type="submit" class="submit-btn">Додати</button>
+        </form>
+
+        <a href="{{ url_for('home') }}" class="back-link"> На головну</a>
+    </div>
 </body>
+
 </html>
