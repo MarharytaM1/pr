@@ -73,10 +73,12 @@ class CsvCatDatabase (CatDatabase):
             for row in reader:
                 if int(row["id"]) == id: 
                     return self._row_to_cat(row)
-                
+        return None
+    
     def add_cat(self, cat: Cat) -> None:
         with open(self._path, "a", newline="", encoding="utf-8") as csvfile:
             writer = csv.DictWriter(csvfile, fieldnames=["id", "name", "photo", "age"])
+            csvfile.write("\n")
             writer.writerow({"id": cat.id, "name": cat.name, "photo": cat.photo, "age": cat.age})
     
 def load_database() -> CatDatabase:
